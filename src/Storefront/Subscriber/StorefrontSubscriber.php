@@ -38,9 +38,17 @@ class StorefrontSubscriber implements EventSubscriberInterface
             return null;
         }
 
-        $baseUrl = $this->systemConfigService->get(
-            self::CONFIG_PREFIX . 'baseUrl'
+        $baseUrl = trim(
+            (string) $this->systemConfigService->get(
+                self::CONFIG_PREFIX . 'baseUrl'
+            )
         );
+
+        if ($baseUrl !== '' && !preg_match('~^https?://~i', $baseUrl)) {
+            $baseUrl = 'https://' . $baseUrl;
+        }
+
+        $baseUrl = rtrim($baseUrl, '/') . '/';
 
         $siteId = $this->systemConfigService->get(
             self::CONFIG_PREFIX . 'siteId'
