@@ -6,7 +6,7 @@ selbst gehosteten Matomo-Instanz.
 ## Projektstatus
 
 **In Entwicklung.** Die Einbindung und das Tracking von Produktansichten
-sowie Warenkorbänderungen wurden in einer Shopware-6.7.15.1-Umgebung
+sowie Warenkorbänderungen wurden in einer Shopware-6.7.16.1-Umgebung
 getestet. Das Bestelltracking ist noch nicht implementiert.
 
 ## Funktionen
